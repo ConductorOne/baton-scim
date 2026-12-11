@@ -27,7 +27,7 @@ baton-scim --api-key=USER_OAUTH_TOKEN --service-provider=slack
 In case service provider you want to sync your data from is missing in the current implementation, you can pass your own
 yaml configuration file. Examples of these configuration files can be found in `service_providers` folder in the
 repository.
-Check out [Baton](https://github.com/conductorone/baton) to learn more about the project in general.
+Check out [Baton](https://github.com/conductorone/baton-sdk) to learn more about the project in general.
 
 # Getting Started
 
@@ -130,13 +130,12 @@ baton resources
 
 ```
 docker run --rm -v $(pwd):/out -e BATON_TOKEN=oauth2Token BATON_SERVICE_PROVIDER=slack baton-scim public.ecr.aws/conductorone/baton-scim:latest -f "/out/sync.c1z"
-docker run --rm -v $(pwd):/out ghcr.io/conductorone/baton:latest -f "/out/sync.c1z" resources
 ```
 
 ## source
 
 ```
-go install github.com/conductorone/baton/cmd/baton@main
+git clone --depth 1 https://github.com/ConductorOne/baton-sdk && (cd baton-sdk && go install ./cmd/baton)
 go install github.com/conductorone/baton-scim/cmd/baton-scim@main
 
 BATON_TOKEN=oauth2Token BATON_SERVICE_PROVIDER=slack baton-scim
